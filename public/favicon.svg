@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+    <defs>
+        <linearGradient id="attAppGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0071E3"/>
+            <stop offset="1" stop-color="#005bb5"/>
+        </linearGradient>
+    </defs>
+    <rect width="48" height="48" rx="12" fill="url(#attAppGrad)"/>
+    <!-- Clipboard card -->
+    <rect x="11" y="10" width="26" height="30" rx="4.5" fill="white" fill-opacity="0.18"/>
+    <rect x="11" y="10" width="26" height="30" rx="4.5" stroke="white" stroke-width="2"/>
+    <!-- Clip header -->
+    <rect x="18" y="7" width="12" height="5.5" rx="2" fill="white"/>
+    <!-- Checkmark on card -->
+    <path d="M17.5 20.5L21.5 24.5L29.5 16.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Attendance list lines -->
+    <line x1="17" y1="29.5" x2="31" y2="29.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <line x1="17" y1="34.5" x2="26" y2="34.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg>
