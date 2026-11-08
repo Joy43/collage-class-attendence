@@ -13,12 +13,12 @@ function showProfile(button) {
     const tone = s.percent >= 75 ? ['text-present', 'bg-present'] : s.percent >= 50 ? ['text-late', 'bg-late'] : ['text-absent', 'bg-absent'];
 
     document.getElementById('profile-summary').innerHTML = `
-        <div class="mb-1.5 flex size-[72px] items-center justify-center rounded-full bg-linear-to-br ${s.gradient} text-[1.6rem] font-extrabold text-white shadow-[0_4px_12px_rgba(37,99,235,.3)]">${escapeHtml(s.initial)}</div>
+        <div class="mb-1.5 flex size-[72px] items-center justify-center rounded-full bg-linear-to-br ${s.gradient} text-[1.6rem] font-extrabold text-white shadow-[0_4px_12px_rgba(0,113,227,.25)]">${escapeHtml(s.initial)}</div>
         <div class="text-[1.1rem] font-bold">${escapeHtml(s.name)}</div>
         <div class="text-[.8rem] text-muted">Roll No: ${escapeHtml(s.roll_no)}</div>
         <div class="mt-3 w-full text-center">
             <div class="mb-1.5 text-xs font-bold ${tone[0]}">Attendance: ${s.percent}%</div>
-            <div class="h-2 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full ${tone[1]}" style="width:${s.percent}%"></div></div>
+            <div class="h-2 overflow-hidden rounded-full bg-background-secondary"><div class="h-full rounded-full ${tone[1]}" style="width:${s.percent}%"></div></div>
             <div class="mt-1.5 text-xs text-muted">${s.present} present of ${s.total} sessions</div>
         </div>`;
     document.getElementById('profile-rows').innerHTML =

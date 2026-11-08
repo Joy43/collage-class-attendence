@@ -6,7 +6,7 @@
     <form method="POST" action="{{ route('attendance.store') }}">
         @csrf
 
-        <x-card title="📋 Session Details" class="mb-5">
+        <x-card icon="clipboard-list" title="Session Details" class="mb-5">
             <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3.5">
                 <x-form.select name="course_id" label="Course" placeholder="— Select Course —" required>
                     @foreach ($courses as $course)
@@ -58,7 +58,7 @@
                                         @foreach (\App\Enums\AttendanceStatus::cases() as $status)
                                             <span data-status="{{ $status->value }}"
                                                   class="inline-flex cursor-pointer items-center gap-[5px] rounded-full border px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-all duration-150 data-[selected=true]:scale-105 data-[selected=true]:ring-2 {{ $status->chipClass() }} {{ $status->ringClass() }}">
-                                                {{ $status->emoji() }} {{ $status->value }}
+                                                <x-ui.icon :name="$status->icon()" class="size-3.5" />{{ $status->value }}
                                             </span>
                                         @endforeach
                                         <input type="hidden" name="attendance[{{ $student->id }}]" value="{{ old("attendance.{$student->id}") }}">
@@ -66,8 +66,8 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="4"><x-empty-state icon="👥" title="No students found">
-                                <a href="{{ route('students.index') }}" class="text-primary">Add students →</a>
+                            <tr><td colspan="4"><x-empty-state icon="users" title="No students found">
+                                <a href="{{ route('students.index') }}" class="text-primary">Add students <x-ui.icon name="arrow-right" class="inline size-3.5" /></a>
                             </x-empty-state></td></tr>
                         @endforelse
                     </tbody>

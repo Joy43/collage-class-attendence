@@ -8,7 +8,7 @@
                 @if ($loop->last)
                     <span class="text-fg">{{ $crumb }}</span>
                 @else
-                    <span>{{ $crumb }}</span><span class="text-faint">›</span>
+                    <span>{{ $crumb }}</span><x-ui.icon name="chevron-right" class="size-3.5 text-faint" />
                 @endif
             @endforeach
         </div>

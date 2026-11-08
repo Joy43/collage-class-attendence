@@ -18,13 +18,13 @@
                             <div class="flex justify-center gap-1.5">
                                 <x-button variant="icon" title="Edit" data-crud-edit="course-modal-form"
                                           data-action="{{ route('settings.courses.update', $course) }}"
-                                          :data-values="json_encode(['code' => $course->code, 'title' => $course->title, 'credit' => $course->credit])"><x-icon name="edit" /></x-button>
+                                          :data-values="json_encode(['code' => $course->code, 'title' => $course->title, 'credit' => $course->credit])"><x-ui.icon name="edit" /></x-button>
                                 <x-delete-button :action="route('settings.courses.destroy', $course)" confirm="Delete this course?" />
                             </div>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5"><x-empty-state icon="📚" title="No courses found" /></td></tr>
+                    <tr><td colspan="5"><x-empty-state icon="book-open" title="No courses found" /></td></tr>
                 @endforelse
             </tbody>
         </table>

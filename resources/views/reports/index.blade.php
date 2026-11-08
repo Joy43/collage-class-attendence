@@ -7,7 +7,7 @@
     <div class="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(130px,1fr))]">
         @foreach (\App\Enums\AttendanceStatus::cases() as $status)
             <div class="flex items-center gap-3 rounded-xl border border-l-[3px] border-line bg-surface p-4 shadow-sm {{ $status->borderClass() }}">
-                <span class="text-[1.2rem]">{{ $status->emoji() }}</span>
+                <span class="text-[1.2rem]"><x-ui.icon :name="$status->icon()" class="size-5" /></span>
                 <div>
                     <div class="text-[1.4rem] font-extrabold tracking-tighter {{ $status->textClass() }}">{{ $counts[$status->value] ?? 0 }}</div>
                     <div class="text-[.7rem] font-semibold tracking-wider text-muted uppercase">{{ $status->value }}</div>
@@ -15,7 +15,7 @@
             </div>
         @endforeach
         <div class="flex items-center gap-3 rounded-xl border border-l-[3px] border-l-primary border-line bg-surface p-4 shadow-sm">
-            <span class="text-[1.2rem]">📋</span>
+            <x-ui.icon name="clipboard-list" class="size-5 text-primary" />
             <div>
                 <div class="text-[1.4rem] font-extrabold tracking-tighter text-primary">{{ $records->count() }}</div>
                 <div class="text-[.7rem] font-semibold tracking-wider text-muted uppercase">Total</div>
@@ -24,7 +24,7 @@
     </div>
 
     {{-- Filters --}}
-    <x-card title="🔎 Filter Records" class="mb-5">
+    <x-card icon="search" title="Filter Records" class="mb-5">
         <x-slot:actions><x-button :href="route('reports.index')" variant="ghost" size="sm">Clear Filters</x-button></x-slot:actions>
 
         <form method="GET" action="{{ route('reports.index') }}" class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3.5">
@@ -46,7 +46,7 @@
             <x-form.input type="date" name="on_date" label="Date" :value="$filters['on_date'] ?? null" />
             <x-form.select name="status" label="Status" placeholder="All Statuses">
                 @foreach (\App\Enums\AttendanceStatus::cases() as $status)
-                    <option value="{{ $status->value }}" @selected(($filters['status'] ?? null) === $status->value)>{{ $status->emoji() }} {{ $status->value }}</option>
+                    <option value="{{ $status->value }}" @selected(($filters['status'] ?? null) === $status->value)>{{ $status->value }}</option>
                 @endforeach
             </x-form.select>
             <div class="flex items-end"><x-button type="submit" variant="gradient" class="w-full">Apply Filters</x-button></div>
@@ -90,7 +90,7 @@
                             <td class="text-[.8rem] text-muted">{{ $record->faculty?->name ?? '—' }}</td>
                         </tr>
                     @empty
-                        <tr><td colspan="8"><x-empty-state icon="📊" title="No records found">
+                        <tr><td colspan="8"><x-empty-state icon="chart-column" title="No records found">
                             Try adjusting your filters or <a href="{{ route('attendance.create') }}" class="text-primary">record attendance</a>.
                         </x-empty-state></td></tr>
                     @endforelse

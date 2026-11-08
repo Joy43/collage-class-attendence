@@ -12,18 +12,18 @@
                     <tr>
                         <td>#{{ $session->id }}</td>
                         <td class="font-semibold">{{ $session->year }}</td>
-                        <td><span class="rounded-md bg-subtle px-2 py-1 text-xs font-semibold">{{ $session->term }}</span></td>
+                        <td><span class="rounded-md border border-line bg-background-secondary px-2 py-1 text-xs font-semibold">{{ $session->term }}</span></td>
                         <td>
                             <div class="flex justify-center gap-1.5">
                                 <x-button variant="icon" title="Edit" data-crud-edit="session-modal-form"
                                           data-action="{{ route('settings.sessions.update', $session) }}"
-                                          :data-values="json_encode(['year' => $session->year, 'term' => $session->term])"><x-icon name="edit" /></x-button>
+                                          :data-values="json_encode(['year' => $session->year, 'term' => $session->term])"><x-ui.icon name="edit" /></x-button>
                                 <x-delete-button :action="route('settings.sessions.destroy', $session)" confirm="Delete this session?" />
                             </div>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="4"><x-empty-state icon="📅" title="No sessions found" /></td></tr>
+                    <tr><td colspan="4"><x-empty-state icon="calendar-days" title="No sessions found" /></td></tr>
                 @endforelse
             </tbody>
         </table>

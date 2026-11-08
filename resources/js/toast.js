@@ -1,10 +1,12 @@
+import { iconEl } from './icons.js';
+
 const BORDER = { success: 'border-l-present', error: 'border-l-absent', warning: 'border-l-late', info: 'border-l-primary' };
-const ICON = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+const ICON = { success: ['circle-check', 'text-present'], error: ['circle-x', 'text-absent'], warning: ['triangle-alert', 'text-late'], info: ['info', 'text-primary'] };
 
 /** Small transient message in the bottom-right corner. */
 export function showToast(title, message, type = 'success', duration = 3500) {
     const toast = document.createElement('div');
-    toast.className = 'animate-slide-toast flex min-w-[280px] max-w-[360px] items-start gap-2.5 rounded-[10px] border border-l-[3px] border-line bg-surface px-4 py-3 shadow-lg transition-opacity duration-300 '
+    toast.className = 'animate-slide-toast flex min-w-[280px] max-w-[360px] items-start gap-2.5 rounded-[12px] border border-l-[3px] border-line bg-surface px-4 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-opacity duration-300 '
         + (BORDER[type] ?? BORDER.info);
 
     const body = document.createElement('div');
@@ -12,8 +14,10 @@ export function showToast(title, message, type = 'success', duration = 3500) {
     body.children[0].textContent = title;
     body.children[1].textContent = message;
 
-    const icon = Object.assign(document.createElement('span'), { className: 'mt-px shrink-0 text-base', textContent: ICON[type] ?? '' });
-    const close = Object.assign(document.createElement('button'), { type: 'button', className: 'ml-auto text-[.9rem] text-faint', textContent: '✕' });
+    const [iconName, iconTone] = ICON[type] ?? ICON.info;
+    const icon = iconEl(iconName, `mt-px size-5 ${iconTone}`);
+    const close = Object.assign(document.createElement('button'), { type: 'button', className: 'ml-auto text-faint transition-colors hover:text-fg', ariaLabel: 'Close' });
+    close.append(iconEl('x', 'size-4'));
     close.addEventListener('click', () => toast.remove());
 
     toast.append(icon, body, close);

@@ -1,7 +1,7 @@
 <x-layouts.guest title="Faculty Login">
-    <div class="flex w-full max-w-[430px] flex-col rounded-[22px] border border-line bg-surface p-8 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-2xl">
+    <div class="flex w-full max-w-[430px] flex-col rounded-[22px] border border-line bg-surface p-8 sm:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
         <div class="mb-8 text-center">
-            <div class="mb-4 inline-flex size-14 items-center justify-center rounded-2xl bg-linear-to-tr from-primary to-secondary text-2xl font-black text-white shadow-[0_0_24px_rgba(37,99,235,0.5)]">
+            <div class="mb-4 inline-flex size-14 items-center justify-center rounded-2xl bg-primary text-2xl font-black text-white shadow-[0_4px_16px_rgba(0,113,227,0.35)]">
                 A
             </div>
             <h1 class="mb-2 text-2xl font-extrabold tracking-tight text-fg">Faculty Portal</h1>
@@ -9,8 +9,8 @@
         </div>
 
         @if ($errors->any())
-            <div class="mb-6 flex items-center gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-300">
-                <span>⚠️</span>
+            <div class="mb-6 flex items-center gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-600">
+                <x-ui.icon name="triangle-alert" class="size-5" />
                 <span>{{ $errors->first() }}</span>
             </div>
         @endif
@@ -19,7 +19,7 @@
             @csrf
 
             @php
-                $input = 'w-full rounded-xl border border-line bg-white/[0.04] px-4 py-3 text-[.95rem] text-fg outline-hidden backdrop-blur-md transition-all duration-200 placeholder:text-muted/60 focus:border-secondary focus:bg-white/[0.08] focus:ring-[3px] focus:ring-secondary/20';
+                $input = 'w-full rounded-xl border border-line bg-background-secondary px-4 py-3 text-[.95rem] text-fg outline-hidden transition-all duration-200 placeholder:text-muted/60 focus:border-primary focus:bg-surface focus:ring-[3px] focus:ring-primary/15';
                 $label = 'text-[.78rem] font-bold tracking-wider text-muted uppercase';
             @endphp
 
@@ -33,7 +33,7 @@
                 <input type="password" id="password" name="password" placeholder="Enter password" required autocomplete="current-password" class="{{ $input }}">
             </div>
 
-            <button type="submit" class="w-full rounded-xl bg-linear-to-r from-primary to-secondary p-3.5 text-base font-bold text-white shadow-[0_4px_18px_rgba(37,99,235,0.4)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_6px_25px_rgba(56,189,248,0.5)] active:scale-[.98]">
+            <button type="submit" class="w-full rounded-xl bg-primary p-3.5 text-base font-bold text-white shadow-[0_4px_14px_rgba(0,113,227,0.3)] transition-all duration-200 hover:bg-primary-hover hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(0,113,227,0.4)] active:scale-[.98]">
                 Sign In
             </button>
         </form>

@@ -20,9 +20,9 @@ enum NotificationType: string
     public function icon(): string
     {
         return match ($this) {
-            self::Create => '➕',
-            self::Update => '✏️',
-            self::Delete => '🗑️',
+            self::Create => 'user-plus',
+            self::Update => 'square-pen',
+            self::Delete => 'trash-2',
         };
     }
 

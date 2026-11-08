@@ -17,13 +17,13 @@
                             <div class="flex justify-center gap-1.5">
                                 <x-button variant="icon" title="Edit" data-crud-edit="faculty-modal-form"
                                           data-action="{{ route('settings.faculty.update', $member) }}"
-                                          :data-values="json_encode(['name' => $member->name, 'user_name' => $member->user_name])"><x-icon name="edit" /></x-button>
+                                          :data-values="json_encode(['name' => $member->name, 'user_name' => $member->user_name])"><x-ui.icon name="edit" /></x-button>
                                 <x-delete-button :action="route('settings.faculty.destroy', $member)" confirm="Delete this faculty member?" />
                             </div>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="4"><x-empty-state icon="👤" title="No faculty members found" /></td></tr>
+                    <tr><td colspan="4"><x-empty-state icon="user" title="No faculty members found" /></td></tr>
                 @endforelse
             </tbody>
         </table>

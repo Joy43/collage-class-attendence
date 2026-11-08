@@ -21,7 +21,7 @@ php artisan migrate --seed
 ```bash
 php artisan serve
 ```
-Open http://localhost:8000. Log in as `anika` / `123`. All the seeded accounts use password `123`.
+Open http://localhost:8000. Log in as `sani` / `123456` (or `anika` / `123`).
 
 ## 4. While editing views, CSS or JS
 Use the Vite dev server in a second terminal, so changes show up live:

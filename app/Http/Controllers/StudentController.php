@@ -28,7 +28,7 @@ class StudentController extends Controller
     {
         $student = Student::create($request->validated());
 
-        ActivityNotification::record(NotificationType::Create, '➕ New Student Registered',
+        ActivityNotification::record(NotificationType::Create, 'New Student Registered',
             "{$student->name} (Roll: {$student->roll_no}) has been added to the system.");
 
         return back()->with('status', 'Student registered successfully!');
@@ -38,7 +38,7 @@ class StudentController extends Controller
     {
         $student->update($request->validated());
 
-        ActivityNotification::record(NotificationType::Update, '✏️ Student Updated',
+        ActivityNotification::record(NotificationType::Update, 'Student Updated',
             "Profile of {$student->name} (Roll: {$student->roll_no}) was updated.");
 
         return back()->with('status', 'Student updated successfully!');
@@ -48,7 +48,7 @@ class StudentController extends Controller
     {
         $student->delete(); // attendance rows are removed by the foreign key cascade
 
-        ActivityNotification::record(NotificationType::Delete, '🗑️ Student Deleted',
+        ActivityNotification::record(NotificationType::Delete, 'Student Deleted',
             "{$student->name} (Roll: {$student->roll_no}) was removed from the system.");
 
         return back()->with('status', 'Student and attendance records deleted.');

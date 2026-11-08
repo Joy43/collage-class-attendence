@@ -4,5 +4,5 @@
 <form method="POST" action="{{ $action }}" onsubmit="return confirm(@js($confirm))" class="inline-flex">
     @csrf
     @method('DELETE')
-    <x-button variant="icon" type="submit" title="{{ $label }}" class="text-absent!"><x-icon name="trash" /></x-button>
+    <x-button variant="icon" type="submit" title="{{ $label }}" class="text-absent!"><x-ui.icon name="trash" /></x-button>
 </form>

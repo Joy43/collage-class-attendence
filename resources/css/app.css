@@ -9,43 +9,100 @@
 
 /* ───────────────────────── Theme tokens ─────────────────────────
    Palette:
-   - Background: #0B1020
-   - Primary: #2563EB
-   - Secondary: #38BDF8
-   - Glass surface: rgba(255, 255, 255, 0.08)
-   - Glass border: rgba(255, 255, 255, 0.15)
-   - Text: #F8FAFC
-   - Muted text: #94A3B8
+   --background: #FFFFFF;
+   --background-secondary: #F5F5F7;
+
+   --text-primary: #1D1D1F;
+   --text-secondary: #86868B;
+
+   --primary: #0071E3;
+   --primary-hover: #0066CC;
+
+   --border: #D2D2D7;
+   --black: #000000;
 ────────────────────────────────────────────────────────────────── */
-:root, .dark {
-    --canvas: #0B1020;
-    --surface: rgba(255, 255, 255, 0.08);
-    --surface-hover: rgba(255, 255, 255, 0.12);
-    --subtle: rgba(255, 255, 255, 0.04);
-    --line: rgba(255, 255, 255, 0.15);
-    --line-hover: rgba(255, 255, 255, 0.28);
+:root {
+    --background: #FFFFFF;
+    --background-secondary: #F5F5F7;
 
-    --fg: #F8FAFC;
-    --muted: #94A3B8;
-    --faint: #64748B;
+    --text-primary: #1D1D1F;
+    --text-secondary: #86868B;
 
-    --primary: #2563EB;
-    --primary-hover: #1D4ED8;
-    --primary-soft: rgba(37, 99, 235, 0.18);
+    --primary: #0071E3;
+    --primary-hover: #0066CC;
+    --primary-soft: rgba(0, 113, 227, 0.12);
 
-    --secondary: #38BDF8;
-    --secondary-hover: #0EA5E9;
-    --secondary-soft: rgba(56, 189, 248, 0.18);
+    --border: #D2D2D7;
+    --black: #000000;
 
-    --present: #10b981;  --present-soft: rgba(16, 185, 129, 0.16);
-    --absent: #ef4444;   --absent-soft: rgba(239, 68, 68, 0.16);
-    --late: #f59e0b;     --late-soft: rgba(245, 158, 11, 0.16);
-    --leave: #a855f7;    --leave-soft: rgba(168, 85, 247, 0.16);
-    --holiday: #38bdf8;  --holiday-soft: rgba(56, 189, 248, 0.16);
+    /* Semantic tokens */
+    --canvas: var(--background-secondary);
+    --surface: var(--background);
+    --surface-hover: #EBEBED;
+    --subtle: var(--background-secondary);
+    --line: var(--border);
+    --line-hover: #B0B0B5;
+
+    --fg: var(--text-primary);
+    --muted: var(--text-secondary);
+    --faint: #A1A1A6;
+
+    --secondary: #0071E3;
+    --secondary-hover: #0066CC;
+    --secondary-soft: rgba(0, 113, 227, 0.12);
+
+    --present: #34C759;  --present-soft: rgba(52, 199, 89, 0.14);
+    --absent: #FF3B30;   --absent-soft: rgba(255, 59, 48, 0.14);
+    --late: #FF9500;     --late-soft: rgba(255, 149, 0, 0.14);
+    --leave: #AF52DE;    --leave-soft: rgba(175, 82, 222, 0.14);
+    --holiday: #0071E3;  --holiday-soft: rgba(0, 113, 227, 0.14);
+}
+
+.dark {
+    --background: #151516;
+    --background-secondary: #1D1D1F;
+
+    --text-primary: #F5F5F7;
+    --text-secondary: #86868B;
+
+    --primary: #2997FF;
+    --primary-hover: #0071E3;
+    --primary-soft: rgba(41, 151, 255, 0.16);
+
+    --border: #3A3A3C;
+    --black: #000000;
+
+    --canvas: #121214;
+    --surface: #1C1C1E;
+    --surface-hover: #2C2C2E;
+    --subtle: #242426;
+    --line: var(--border);
+    --line-hover: #48484A;
+
+    --fg: var(--text-primary);
+    --muted: var(--text-secondary);
+    --faint: #636366;
+
+    --secondary: #2997FF;
+    --secondary-hover: #0071E3;
+    --secondary-soft: rgba(41, 151, 255, 0.16);
+
+    --present: #34C759;  --present-soft: rgba(52, 199, 89, 0.2);
+    --absent: #FF453A;   --absent-soft: rgba(255, 69, 58, 0.2);
+    --late: #FF9F0A;     --late-soft: rgba(255, 159, 10, 0.2);
+    --leave: #BF5AF2;    --leave-soft: rgba(191, 90, 242, 0.2);
+    --holiday: #2997FF;  --holiday-soft: rgba(41, 151, 255, 0.2);
 }
 
 @theme inline {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-background: var(--background);
+    --color-background-secondary: var(--background-secondary);
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-border: var(--border);
+    --color-black: var(--black);
 
     --color-canvas: var(--canvas);
     --color-surface: var(--surface);
@@ -87,15 +144,11 @@
 /* ───────────────────────── Base ───────────────────────── */
 @layer base {
     html {
-        color-scheme: dark;
+        color-scheme: light;
     }
 
     body {
         background-color: var(--canvas);
-        background-image:
-            radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.18), transparent),
-            radial-gradient(ellipse 60% 40% at 90% 85%, rgba(56, 189, 248, 0.12), transparent);
-        background-attachment: fixed;
         font-family: var(--font-sans);
         color: var(--fg);
         -webkit-font-smoothing: antialiased;
@@ -107,8 +160,8 @@
     }
 
     ::selection {
-        background: rgba(56, 189, 248, 0.3);
-        color: #ffffff;
+        background: rgba(0, 113, 227, 0.2);
+        color: var(--fg);
     }
 }
 
@@ -117,15 +170,13 @@
     .glass-surface {
         background-color: var(--surface);
         border: 1px solid var(--line);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
     }
 
     .data-table {
         @apply w-full border-collapse;
     }
     .data-table th {
-        @apply sticky top-0 z-10 whitespace-nowrap border-b border-line bg-[#0B1020]/90 backdrop-blur-md px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted;
+        @apply sticky top-0 z-10 whitespace-nowrap border-b border-line bg-background-secondary/95 backdrop-blur-md px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted;
     }
     .data-table td {
         @apply border-b border-line/60 px-4 py-3.5 align-middle text-sm text-fg;
@@ -137,11 +188,11 @@
         @apply transition-colors duration-150;
     }
     .data-table tbody tr:hover td {
-        @apply bg-white/[0.04];
+        @apply bg-background-secondary/50;
     }
 
     .select-arrow {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2386868B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 12px center;
     }

@@ -6,9 +6,9 @@ const dataEl = document.getElementById('dashboard-data');
 if (dataEl) {
     const data = JSON.parse(dataEl.textContent);
 
-    Chart.defaults.color = '#94A3B8';
-    Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.10)';
-    Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
+    Chart.defaults.color = '#86868B';
+    Chart.defaults.borderColor = '#D2D2D7';
+    Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Plus Jakarta Sans', system-ui, sans-serif";
 
     const legend = (padding, extra = {}) => ({
         position: 'bottom',
@@ -16,7 +16,7 @@ if (dataEl) {
             padding,
             usePointStyle: true,
             boxWidth: 8,
-            color: '#94A3B8',
+            color: '#86868B',
             ...extra,
         },
     });
@@ -31,24 +31,24 @@ if (dataEl) {
                     {
                         label: 'Present',
                         data: data.trend.present,
-                        borderColor: '#10B981',
-                        backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                        borderColor: '#34C759',
+                        backgroundColor: 'rgba(52, 199, 89, 0.12)',
                         tension: 0.4,
                         fill: true,
                         pointRadius: 4,
-                        pointBackgroundColor: '#10B981',
+                        pointBackgroundColor: '#34C759',
                         pointHoverRadius: 6,
-                        pointHoverBackgroundColor: '#38BDF8',
+                        pointHoverBackgroundColor: '#0071E3',
                     },
                     {
                         label: 'Absent',
                         data: data.trend.absent,
-                        borderColor: '#EF4444',
-                        backgroundColor: 'rgba(239, 68, 68, 0.10)',
+                        borderColor: '#FF3B30',
+                        backgroundColor: 'rgba(255, 59, 48, 0.10)',
                         tension: 0.4,
                         fill: true,
                         pointRadius: 4,
-                        pointBackgroundColor: '#EF4444',
+                        pointBackgroundColor: '#FF3B30',
                         pointHoverRadius: 6,
                     },
                 ],
@@ -59,13 +59,13 @@ if (dataEl) {
                 plugins: { legend: legend(16) },
                 scales: {
                     x: {
-                        grid: { color: 'rgba(255, 255, 255, 0.06)' },
-                        ticks: { color: '#94A3B8' },
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                        ticks: { color: '#86868B' },
                     },
                     y: {
                         beginAtZero: true,
-                        grid: { color: 'rgba(255, 255, 255, 0.06)' },
-                        ticks: { stepSize: 1, color: '#94A3B8' },
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                        ticks: { stepSize: 1, color: '#86868B' },
                     },
                 },
             },
@@ -85,9 +85,9 @@ if (dataEl) {
                         data: total ? data.today.map((s) => s.count) : [1],
                         backgroundColor: total
                             ? data.today.map((s) => s.color)
-                            : ['rgba(255, 255, 255, 0.1)'],
+                            : ['rgba(0, 0, 0, 0.08)'],
                         borderWidth: 2,
-                        borderColor: '#0B1020',
+                        borderColor: '#FFFFFF',
                         hoverOffset: 4,
                     },
                 ],

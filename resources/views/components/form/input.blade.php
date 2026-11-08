@@ -7,7 +7,7 @@
         <label for="{{ $id }}" class="text-[.8rem] font-semibold text-fg">{{ $label }}</label>
     @endif
     <input type="{{ $type }}" name="{{ $name }}" id="{{ $id }}" value="{{ old($name, $value) }}"
-        {{ $attributes->except('id')->class('w-full rounded-[12px] border border-line bg-white/[0.04] px-3.5 py-2.5 text-sm text-fg outline-hidden backdrop-blur-md transition-all duration-200 placeholder:text-muted/60 focus:border-secondary focus:bg-white/[0.08] focus:ring-[3px] focus:ring-secondary/20') }}>
+        {{ $attributes->except('id')->class('w-full rounded-[12px] border border-line bg-background-secondary px-3.5 py-2.5 text-sm text-fg outline-hidden transition-all duration-200 placeholder:text-muted/70 focus:border-primary focus:bg-surface focus:ring-[3px] focus:ring-primary/15') }}>
     @error($name)
         <p class="text-xs text-absent">{{ $message }}</p>
     @enderror

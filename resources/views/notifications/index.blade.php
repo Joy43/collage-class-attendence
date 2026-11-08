@@ -3,18 +3,18 @@
 
     // key => [label, emoji, count text colour, active bg, active border, active ring]
     $tabs = [
-        'all' => ['All', '📋', 'text-primary', 'bg-primary-soft', 'border-primary', 'ring-primary/20'],
-        'unread' => ['Unread', '🔵', 'text-leave', 'bg-leave-soft', 'border-leave', 'ring-leave/20'],
-        'create' => ['Created', '➕', 'text-present', 'bg-present-soft', 'border-present', 'ring-present/20'],
-        'update' => ['Updated', '✏️', 'text-primary', 'bg-primary-soft', 'border-primary', 'ring-primary/20'],
-        'delete' => ['Deleted', '🗑️', 'text-absent', 'bg-absent-soft', 'border-absent', 'ring-absent/20'],
+        'all' => ['All', 'clipboard-list', 'text-primary', 'bg-primary-soft', 'border-primary', 'ring-primary/20'],
+        'unread' => ['Unread', 'circle-dot', 'text-leave', 'bg-leave-soft', 'border-leave', 'ring-leave/20'],
+        'create' => ['Created', 'user-plus', 'text-present', 'bg-present-soft', 'border-present', 'ring-present/20'],
+        'update' => ['Updated', 'square-pen', 'text-primary', 'bg-primary-soft', 'border-primary', 'ring-primary/20'],
+        'delete' => ['Deleted', 'trash-2', 'text-absent', 'bg-absent-soft', 'border-absent', 'ring-absent/20'],
     ];
     $titles = ['all' => 'All', 'unread' => 'Unread', 'create' => 'Student Created', 'update' => 'Student Updated', 'delete' => 'Student Deleted'];
 @endphp
 
 <x-layouts.app title="Notifications">
     <div class="mb-6 flex flex-wrap items-start justify-between gap-3">
-        <x-page-header title="🔔 Notifications" :crumbs="['Home', 'Notifications']" class="mb-0">
+        <x-page-header title="Notifications" :crumbs="['Home', 'Notifications']" class="mb-0">
             @if ($counts['unread'] > 0)
                 <strong class="text-absent">{{ $counts['unread'] }} unread</strong> of {{ $counts['all'] }} total
             @else
@@ -42,8 +42,8 @@
     <div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
         @foreach ($tabs as $key => [$label, $emoji, $text, $soft, $border, $ring])
             <a href="{{ route('notifications.index', ['filter' => $key]) }}"
-               class="flex flex-col gap-1.5 rounded-[14px] border-2 p-4 transition-all duration-150 {{ $filter === $key ? "$soft $border ring-[3px] $ring" : 'border-line bg-surface shadow-sm hover:border-line-hover' }}">
-                <span class="text-[1.2rem]">{{ $emoji }}</span>
+               class="flex flex-col gap-1.5 rounded-[14px] border-2 p-4 transition-all duration-150 {{ $filter === $key ? "$soft $border ring-[3px] $ring" : 'border-line bg-surface shadow-xs hover:border-line-hover' }}">
+                <x-ui.icon :name="$emoji" class="size-5 {{ $text }}" />
                 <span class="text-2xl font-extrabold tracking-tighter {{ $text }}">{{ $counts[$key] }}</span>
                 <span class="text-[.72rem] font-bold tracking-wider text-muted uppercase">{{ $label }}</span>
             </a>
@@ -68,7 +68,7 @@
                  data-search="{{ strtolower($notification->title . ' ' . $notification->message) }}"
                  @if ($unread) data-unread-id="{{ $notification->id }}" data-unread-bg="{{ $type->softClass() }}" @endif>
 
-                <div class="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-xl border text-[1.2rem] {{ $type->softClass() }} {{ $type->ringClass() }}">{{ $type->icon() }}</div>
+                <div class="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-xl border {{ $type->softClass() }} {{ $type->textClass() }} {{ $type->ringClass() }}"><x-ui.icon :name="$type->icon()" class="size-5" /></div>
 
                 <div class="min-w-0 grow">
                     <div class="mb-1 flex flex-wrap items-center gap-2">
@@ -78,7 +78,7 @@
                     </div>
                     <div class="mb-1.5 text-[.85rem] leading-normal text-muted">{{ $notification->message }}</div>
                     <div class="flex items-center gap-1.5 text-xs text-faint">
-                        <x-icon name="calendar" class="size-3 opacity-60" />
+                        <x-ui.icon name="calendar" class="size-3 opacity-60" />
                         <span>{{ $notification->created_at->format('D, M j, Y · g:i A') }}</span>
                         <span class="text-line">·</span>
                         <span>{{ $notification->created_at->diffForHumans() }}</span>
@@ -92,7 +92,7 @@
                             <x-button type="submit" variant="secondary" size="sm">Mark Read</x-button>
                         </form>
                     @else
-                        <span class="rounded-md bg-present-soft px-2 py-1 text-[.72rem] font-semibold whitespace-nowrap text-present">✓ Read</span>
+                        <span class="rounded-md bg-present-soft px-2 py-1 text-[.72rem] font-semibold whitespace-nowrap text-present"><x-ui.icon name="check" class="size-3.5" />Read</span>
                     @endif
                     <form method="POST" action="{{ route('notifications.destroy', $notification) }}" onsubmit="return confirm('Delete this notification?')">
                         @csrf @method('DELETE')
@@ -101,7 +101,7 @@
                 </div>
             </div>
         @empty
-            <x-empty-state icon="🔕" title="No notifications here">
+            <x-empty-state icon="bell-off" title="No notifications here">
                 @if ($filter !== 'all')
                     <a href="{{ route('notifications.index') }}" class="text-primary">View all notifications</a>
                 @else

@@ -28,3 +28,4 @@ Thumbs.db
 
 # Pre-Laravel version of the app (kept locally for reference)
 /_legacy_backup
+._*

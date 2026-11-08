@@ -8,8 +8,8 @@
 --}}
 @props(['id', 'title', 'formAction' => null, 'maxWidth' => 'max-w-[420px]'])
 
-<div id="{{ $id }}" data-modal class="animate-fade-in fixed inset-0 z-[9999] hidden items-center justify-center bg-black/65 p-4 backdrop-blur-md">
-    <div class="scroll-thin animate-slide-up max-h-[90vh] w-full {{ $maxWidth }} overflow-y-auto rounded-[20px] border border-line bg-[#0B1020]/95 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-2xl">
+<div id="{{ $id }}" data-modal class="animate-fade-in fixed inset-0 z-[9999] hidden items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
+    <div class="scroll-thin animate-slide-up max-h-[90vh] w-full {{ $maxWidth }} overflow-y-auto rounded-[20px] border border-line bg-surface shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
         @if ($formAction)
             <form id="{{ $id }}-form" method="POST" action="{{ $formAction }}" data-crud data-store-action="{{ $formAction }}">
                 @csrf
@@ -18,13 +18,13 @@
 
         <div class="flex items-center justify-between border-b border-line px-6 py-5">
             <span class="text-base font-bold text-fg" data-create-text="{{ $title }}" data-edit-text="{{ str_replace('Add', 'Edit', $title) }}">{{ $title }}</span>
-            <button type="button" data-close-modal class="flex size-8 items-center justify-center rounded-xl border border-line bg-surface text-sm text-muted transition-colors hover:border-secondary/40 hover:bg-white/[0.12] hover:text-fg">✕</button>
+            <button type="button" data-close-modal class="flex size-8 items-center justify-center rounded-xl border border-line bg-background-secondary text-sm text-muted transition-colors hover:border-line hover:bg-surface hover:text-fg"><x-ui.icon name="x" /></button>
         </div>
 
         <div class="flex flex-col gap-4 p-6">{{ $slot }}</div>
 
         @isset($footer)
-            <div class="flex justify-end gap-2.5 border-t border-line bg-subtle/40 px-6 py-4">{{ $footer }}</div>
+            <div class="flex justify-end gap-2.5 border-t border-line bg-background-secondary/50 px-6 py-4">{{ $footer }}</div>
         @endisset
 
         @if ($formAction)

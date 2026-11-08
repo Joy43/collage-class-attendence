@@ -1,6 +1,7 @@
 /* Top-bar notification bell: polls the JSON endpoints of NotificationController. */
 import { http } from './http.js';
 import { showToast } from './toast.js';
+import { iconHtml } from './icons.js';
 
 const base = document.querySelector('meta[name="notifications-url"]')?.content;
 const $ = (id) => document.getElementById(id);
@@ -47,9 +48,9 @@ function init() {
 }
 
 const TYPES = {
-    create: { icon: '➕', text: 'text-present', soft: 'bg-present-soft', ring: 'border-present/20' },
-    update: { icon: '✏️', text: 'text-primary', soft: 'bg-primary-soft', ring: 'border-primary/20' },
-    delete: { icon: '🗑️', text: 'text-absent', soft: 'bg-absent-soft', ring: 'border-absent/20' },
+    create: { icon: 'user-plus', text: 'text-present', soft: 'bg-present-soft', ring: 'border-present/20' },
+    update: { icon: 'square-pen', text: 'text-primary', soft: 'bg-primary-soft', ring: 'border-primary/20' },
+    delete: { icon: 'trash-2', text: 'text-absent', soft: 'bg-absent-soft', ring: 'border-absent/20' },
 };
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -79,16 +80,16 @@ function render({ notifications, unread }) {
             const t = TYPES[n.type] ?? TYPES.create;
             return `
             <div data-id="${n.id}" class="flex cursor-pointer items-start gap-3 border-b border-line px-4 py-3 transition-all duration-200 ${n.is_read ? '' : t.soft}">
-                <div class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[10px] border text-base ${t.soft} ${t.ring}">${t.icon}</div>
+                <div class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[10px] border ${t.soft} ${t.text} ${t.ring}">${iconHtml(t.icon, 'size-[18px]')}</div>
                 <div class="min-w-0 grow overflow-hidden">
                     <div class="mb-[3px] text-[.82rem] font-bold ${t.text}">${escapeHtml(n.title)}</div>
                     <div class="break-words text-[.78rem] leading-snug text-muted">${escapeHtml(n.message)}</div>
                     <div class="mt-[5px] text-[.7rem] text-faint">${timeAgo(n.created_at)}</div>
                 </div>
-                <button type="button" data-dismiss title="Dismiss" class="shrink-0 rounded px-[5px] py-0.5 text-[.85rem] leading-none text-faint transition-colors hover:text-absent">✕</button>
+                <button type="button" data-dismiss title="Dismiss" class="shrink-0 rounded px-[5px] py-0.5 leading-none text-faint transition-colors hover:text-absent">${iconHtml('x', 'size-4')}</button>
             </div>`;
         }).join('')
-        : '<div class="p-10 text-center text-[.85rem] text-muted">🔕 No notifications yet</div>';
+        : `<div class="flex flex-col items-center gap-2 p-10 text-center text-[.85rem] text-muted">${iconHtml('bell-off', 'size-7 text-faint')}No notifications yet</div>`;
 }
 
 function refresh() {

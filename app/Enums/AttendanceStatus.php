@@ -9,13 +9,14 @@ enum AttendanceStatus: string
     case Late = 'Late';
     case Leave = 'Leave';
 
-    public function emoji(): string
+    /** Lucide icon name. */
+    public function icon(): string
     {
         return match ($this) {
-            self::Present => '✅',
-            self::Absent => '❌',
-            self::Late => '⏰',
-            self::Leave => '📝',
+            self::Present => 'circle-check',
+            self::Absent => 'circle-x',
+            self::Late => 'clock',
+            self::Leave => 'file-pen-line',
         };
     }
 
@@ -78,10 +79,10 @@ enum AttendanceStatus: string
     public function hex(): string
     {
         return match ($this) {
-            self::Present => '#16A34A',
-            self::Absent => '#DC2626',
-            self::Late => '#EA580C',
-            self::Leave => '#7C3AED',
+            self::Present => '#34C759',
+            self::Absent => '#FF3B30',
+            self::Late => '#FF9500',
+            self::Leave => '#AF52DE',
         };
     }
 }

@@ -10,20 +10,23 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /** Demo data. Every faculty account gets the password "123" — change it after first login. */
+    /** Demo data. Every faculty account gets a default password — change it after first login. */
     public function run(): void
     {
         foreach ([
-            ['anika', 'Anika Akter'],
-            ['sani', 'sani'],
-            ['jannatul', 'jannatul'],
-            ['ssjoy', 'ssjoy'],
-        ] as [$userName, $name]) {
-            Faculty::firstOrCreate(['user_name' => $userName], ['name' => $name, 'password' => '123']);
+            ['anika', 'Anika Akter', '123456'],
+            ['sani', 'sani', '123456'],
+            ['jannatul', 'jannatul', '123456'],
+            ['ssjoy', 'ssjoy', '123456'],
+        ] as [$userName, $name, $password]) {
+            Faculty::updateOrCreate(
+                ['user_name' => $userName],
+                ['name' => $name, 'password' => $password]
+            );
         }
 
         // Admin-style account for the project owner.
-        Faculty::firstOrCreate(['user_name' => 'dcc'], ['name' => 'DCC', 'password' => '123456']);
+        Faculty::updateOrCreate(['user_name' => 'dcc'], ['name' => 'DCC', 'password' => '123456']);
 
         foreach ([['CSE-192', 'SS Joy'], ['CSE-193', 'Sani']] as [$roll, $name]) {
             Student::firstOrCreate(['roll_no' => $roll], ['name' => $name]);
