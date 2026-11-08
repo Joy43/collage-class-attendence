@@ -1,9 +1,7 @@
 <x-layouts.guest title="Faculty Login">
     <div class="flex w-full max-w-[430px] flex-col rounded-[22px] border border-line bg-surface p-8 sm:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
         <div class="mb-8 text-center">
-            <div class="mb-4 inline-flex size-14 items-center justify-center rounded-2xl bg-primary text-2xl font-black text-white shadow-[0_4px_16px_rgba(0,113,227,0.35)]">
-                A
-            </div>
+            <x-app-icon size="size-14" rounded="rounded-2xl" class="mb-4 inline-flex shadow-[0_4px_16px_rgba(0,113,227,0.35)]" />
             <h1 class="mb-2 text-2xl font-extrabold tracking-tight text-fg">Faculty Portal</h1>
             <p class="text-sm font-medium text-muted">Sign in to manage student attendance</p>
         </div>

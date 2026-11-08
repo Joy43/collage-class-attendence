@@ -20,9 +20,7 @@
 
 <aside id="sidebar" class="scroll-none fixed inset-y-0 left-0 z-[200] flex h-full w-[265px] shrink-0 -translate-x-full flex-col overflow-x-hidden overflow-y-auto border-r border-line bg-background-secondary shadow-xl transition-transform duration-250 lg:static lg:translate-x-0 lg:shadow-none">
     <div class="flex items-center gap-3 border-b border-line px-5 py-5">
-        <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-base font-black text-white shadow-xs">
-            A
-        </div>
+        <x-app-icon size="size-10" rounded="rounded-xl" />
         <div>
             <div class="text-base font-extrabold tracking-tight text-fg">attapp-sani</div>
             <div class="mt-0.5 flex items-center gap-1.5 text-[.68rem] font-medium text-muted">
